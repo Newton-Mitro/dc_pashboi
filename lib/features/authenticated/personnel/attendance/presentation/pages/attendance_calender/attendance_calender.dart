@@ -116,25 +116,25 @@ class _AttendanceCalendarState extends State<AttendanceCalendar> {
     _selectedEvents.value = _getEventsForDay(_selectedDay!);
   }
 
-  Color _getMarkerColor(String? remarks) {
+  Color _getMarkerColor(String? remarks, ColorScheme colors) {
     switch (remarks?.toLowerCase()) {
       case 'present':
-        return Colors.green;
+        return colors.tertiary;
       case 'absent':
-        return Colors.red;
+        return colors.error;
       case 'leave':
-        return Colors.orange;
+        return colors.secondary;
       case 'holiday':
-        return Colors.blue;
+        return colors.primary;
       default:
-        return Colors.grey;
+        return colors.onSurfaceVariant;
     }
   }
 
   Widget _buildAttendanceCard(BuildContext context, AttendanceEvent event) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final statusColor = _getMarkerColor(event.remarks);
+    final statusColor = _getMarkerColor(event.remarks, colors);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -503,6 +503,7 @@ class _AttendanceCalendarState extends State<AttendanceCalendar> {
                                                 shape: BoxShape.circle,
                                                 color: _getMarkerColor(
                                                   event.remarks,
+                                                  theme.colorScheme,
                                                 ),
                                               ),
                                             );

@@ -174,9 +174,9 @@ class _ServiceCenterPageState extends State<ServiceCenterPage> {
                                         context,
                                         location.center,
                                       ),
-                                  child: const Icon(
+                                  child: Icon(
                                     Icons.location_pin,
-                                    color: Colors.red,
+                                    color: Theme.of(context).colorScheme.error,
                                     size: 48,
                                   ),
                                 ),

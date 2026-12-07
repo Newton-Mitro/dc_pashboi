@@ -19,9 +19,8 @@ class ServicePolicyRepositoryImpl implements ServicePolicyRepository {
       List<ServicePolicyModel>,
       List<ServicePolicyEntity>
     >(
-      () => servicePolicyRemoteDataSource.fetchServicePoliciesByCategoryId(
-        props,
-      ),
+      () =>
+          servicePolicyRemoteDataSource.fetchServicePoliciesByCategoryId(props),
     );
   }
 }

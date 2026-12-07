@@ -56,9 +56,14 @@ void main() {
     expect(result.accessToken, 'session-token');
     expect(result.refreshToken, 'session-token');
     expect(result.user.userId, mockLoginUserModel.userId);
-    final body = verify(
-      () => apiService.post(ApiUrls.login, data: captureAny(named: 'data')),
-    ).captured.single as Map<String, dynamic>;
+    final body =
+        verify(
+              () => apiService.post(
+                ApiUrls.login,
+                data: captureAny(named: 'data'),
+              ),
+            ).captured.single
+            as Map<String, dynamic>;
     expect(body, {'Data': 'encrypted-login-data'});
   });
 
@@ -95,12 +100,21 @@ void main() {
       ),
     );
 
-    final result = await dataSource.register('user@example.com', 'pass', 'pass');
+    final result = await dataSource.register(
+      'user@example.com',
+      'pass',
+      'pass',
+    );
 
     expect(result, 'registration-id');
-    final body = verify(
-      () => apiService.post(ApiUrls.register, data: captureAny(named: 'data')),
-    ).captured.single as Map<String, dynamic>;
+    final body =
+        verify(
+              () => apiService.post(
+                ApiUrls.register,
+                data: captureAny(named: 'data'),
+              ),
+            ).captured.single
+            as Map<String, dynamic>;
     expect(body, {
       'UserName': 'user@example.com',
       'password': 'pass',
@@ -111,10 +125,8 @@ void main() {
 
   test('verify mobile number sends registration status', () async {
     when(
-      () => apiService.post(
-        ApiUrls.verifyMobileNumber,
-        data: any(named: 'data'),
-      ),
+      () =>
+          apiService.post(ApiUrls.verifyMobileNumber, data: any(named: 'data')),
     ).thenAnswer(
       (_) async => _response(
         ApiUrls.verifyMobileNumber,
@@ -122,10 +134,7 @@ void main() {
       ),
     );
 
-    final result = await dataSource.verifyMobileNumber(
-      '+88017000000000',
-      true,
-    );
+    final result = await dataSource.verifyMobileNumber('+88017000000000', true);
 
     expect(result, 'otp-registration-id');
     final body =
@@ -147,8 +156,7 @@ void main() {
     when(
       () => apiService.post(ApiUrls.verifyOTP, data: any(named: 'data')),
     ).thenAnswer(
-      (_) async =>
-          _response(ApiUrls.verifyOTP, data: {'Data': 'verified'}),
+      (_) async => _response(ApiUrls.verifyOTP, data: {'Data': 'verified'}),
     );
 
     final result = await dataSource.verifyOtp(
@@ -158,9 +166,14 @@ void main() {
     );
 
     expect(result, 'verified');
-    final body = verify(
-      () => apiService.post(ApiUrls.verifyOTP, data: captureAny(named: 'data')),
-    ).captured.single as Map<String, dynamic>;
+    final body =
+        verify(
+              () => apiService.post(
+                ApiUrls.verifyOTP,
+                data: captureAny(named: 'data'),
+              ),
+            ).captured.single
+            as Map<String, dynamic>;
     expect(body, {
       'OTPRegId': 'registration-id',
       'OTPValue': '123456',
@@ -182,12 +195,14 @@ void main() {
     );
 
     expect(result, 'updated');
-    final body = verify(
-      () => apiService.post(
-        ApiUrls.resetPassword,
-        data: captureAny(named: 'data'),
-      ),
-    ).captured.single as Map<String, dynamic>;
+    final body =
+        verify(
+              () => apiService.post(
+                ApiUrls.resetPassword,
+                data: captureAny(named: 'data'),
+              ),
+            ).captured.single
+            as Map<String, dynamic>;
     expect(body, {
       'MobileNumber': '+88017000000000',
       'Password': 'new-password',

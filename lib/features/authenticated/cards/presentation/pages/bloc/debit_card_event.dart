@@ -35,7 +35,12 @@ class DebitCardReIssue extends DebitCardEvent {
   });
 
   @override
-  List<Object?> get props => [cardNumber, cardTypeCode, virtualCard, nameOnCard];
+  List<Object?> get props => [
+    cardNumber,
+    cardTypeCode,
+    virtualCard,
+    nameOnCard,
+  ];
 }
 
 class DebitCardBlock extends DebitCardEvent {

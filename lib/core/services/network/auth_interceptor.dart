@@ -42,7 +42,8 @@ class AuthInterceptor extends Interceptor {
 
     if (data is Map) {
       final message = data['Message'];
-      isAuthDenied = message is String &&
+      isAuthDenied =
+          message is String &&
           message == 'Authorization has been denied for this request.';
     }
 

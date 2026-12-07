@@ -154,7 +154,7 @@ class _AgmCounterInfoPageState extends State<AgmCounterInfoPage> {
       color: context.theme.colorScheme.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       elevation: 4,
-      shadowColor: Colors.black26,
+      shadowColor: context.theme.colorScheme.shadow,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 25.0),
         child: Column(

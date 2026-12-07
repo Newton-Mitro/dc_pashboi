@@ -108,10 +108,10 @@ class _BeneficiariesPageState extends State<BeneficiariesPage> {
                           background: Container(
                             alignment: Alignment.centerRight,
                             padding: const EdgeInsets.symmetric(horizontal: 20),
-                            color: Colors.red,
-                            child: const Icon(
+                            color: theme.colorScheme.error,
+                            child: Icon(
                               Icons.delete,
-                              color: Colors.white,
+                              color: theme.colorScheme.onError,
                             ),
                           ),
                           onDismissed: (_) {
@@ -148,7 +148,7 @@ class _BeneficiariesPageState extends State<BeneficiariesPage> {
                                     vertical: 0,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: Colors.indigo,
+                                    color: theme.colorScheme.secondary,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: Text(
@@ -156,7 +156,7 @@ class _BeneficiariesPageState extends State<BeneficiariesPage> {
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.normal,
-                                      color: theme.colorScheme.onPrimary,
+                                      color: theme.colorScheme.onSecondary,
                                     ),
                                   ),
                                 ),

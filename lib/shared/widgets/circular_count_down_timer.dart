@@ -4,18 +4,22 @@ class CircularCountdownTimer extends StatelessWidget {
   final int secondsRemaining;
   final VoidCallback onCompleted;
   final Color color;
-  final Color backgroundColor;
+  final Color? backgroundColor;
 
   const CircularCountdownTimer({
     super.key,
     required this.secondsRemaining,
     required this.onCompleted,
     required this.color,
-    this.backgroundColor = const Color(0xFFE0E0E0),
+    this.backgroundColor,
   });
 
   @override
   Widget build(BuildContext context) {
+    final trackColor =
+        backgroundColor ??
+        Theme.of(context).colorScheme.surfaceContainerHighest;
+
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 1.0, end: 0.0),
       duration: Duration(seconds: secondsRemaining),
@@ -36,7 +40,7 @@ class CircularCountdownTimer extends StatelessWidget {
                   CircularProgressIndicator(
                     value: value,
                     strokeWidth: 6,
-                    backgroundColor: backgroundColor,
+                    backgroundColor: trackColor,
                     color: color,
                   ),
                   Text(

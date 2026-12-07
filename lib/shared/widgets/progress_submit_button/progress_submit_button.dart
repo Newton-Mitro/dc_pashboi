@@ -119,6 +119,7 @@ class _ProgressSubmitButtonState extends State<ProgressSubmitButton> {
                       progress: _progress,
                       backgroundColor: effectiveBackgroundColor,
                       progressColor: progressColor,
+                      shadowColor: colors.shadow,
                     ),
                   ),
                   Positioned(

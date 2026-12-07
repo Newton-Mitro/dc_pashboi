@@ -176,6 +176,19 @@ void main() {
     ]);
   });
 
+  test('labels the Counter menu as AGM Counter', () {
+    final user = UserModel.fromJson({
+      'RolePermissionModelList': [
+        {'MenuName': 'Counter', 'ControllerName': 'Counter'},
+      ],
+    });
+
+    expect(
+      menuPermissionLabel(sortedMenuPermissions(user).single),
+      'AGM Counter',
+    );
+  });
+
   test('maps family, beneficiary, and dependent action menus', () {
     final user = UserModel.fromJson({
       'RolePermissionModelList': [

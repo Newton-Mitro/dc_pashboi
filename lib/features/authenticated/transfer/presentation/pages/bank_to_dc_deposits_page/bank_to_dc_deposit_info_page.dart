@@ -99,8 +99,8 @@ class BankToDcDepositInfoPage extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color:
                                     depositRequest!.status == "Approved"
-                                        ? Colors.green
-                                        : Colors.orange,
+                                        ? context.theme.colorScheme.tertiary
+                                        : context.theme.colorScheme.secondary,
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(

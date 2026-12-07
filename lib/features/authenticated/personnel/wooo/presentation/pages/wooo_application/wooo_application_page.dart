@@ -88,7 +88,7 @@ class _WoooApplicationPageState extends State<WoooApplicationPage>
             Tab(text: Locales.string(context, "for_days")),
           ],
           labelColor: context.theme.colorScheme.onPrimary,
-          indicatorColor: Colors.white,
+          indicatorColor: context.theme.colorScheme.onPrimary,
         ),
       ),
       body: Padding(

@@ -144,7 +144,10 @@ class _WoooHistoryPageState extends State<WoooHistoryPage> with RouteAware {
                               Icon(
                                 FontAwesomeIcons.boxOpen,
                                 size: 60,
-                                color: Colors.grey,
+                                color:
+                                    Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
                               ),
                               SizedBox(height: 16),
                               Text(
@@ -265,7 +268,8 @@ class _WoooHistoryPageState extends State<WoooHistoryPage> with RouteAware {
                                               if (request.isEditable)
                                                 IconButton(
                                                   icon: const Icon(
-                                                    FontAwesomeIcons.penToSquare,
+                                                    FontAwesomeIcons
+                                                        .penToSquare,
                                                     size: 15,
                                                   ),
                                                   color:

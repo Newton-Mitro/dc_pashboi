@@ -133,8 +133,8 @@ class CardPage extends StatelessWidget {
                             Text(
                               expiryMessage,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: Colors.red,
+                              style: TextStyle(
+                                color: context.theme.colorScheme.error,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -194,9 +194,23 @@ class CardPage extends StatelessWidget {
     double cardHeight,
     double cardWidth,
   ) {
+    final colors = context.theme.colorScheme;
+    final statusColor =
+        card.isBlock
+            ? colors.secondary
+            : card.isActive
+            ? colors.tertiary
+            : colors.error;
+    final statusTextColor =
+        card.isBlock
+            ? colors.onSecondary
+            : card.isActive
+            ? colors.onTertiary
+            : colors.onError;
+
     return Card(
       elevation: 3.0,
-      shadowColor: Colors.black,
+      shadowColor: context.theme.colorScheme.shadow,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
         side: BorderSide(color: context.theme.colorScheme.primary, width: 2),
@@ -251,12 +265,7 @@ class CardPage extends StatelessWidget {
                             vertical: 1,
                           ),
                           decoration: BoxDecoration(
-                            color:
-                                card.isBlock
-                                    ? Colors.orange
-                                    : card.isActive
-                                    ? Colors.green
-                                    : Colors.red,
+                            color: statusColor,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
@@ -265,8 +274,8 @@ class CardPage extends StatelessWidget {
                                 : card.isActive
                                 ? "ACTIVE"
                                 : "INACTIVE",
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              color: statusTextColor,
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 5,

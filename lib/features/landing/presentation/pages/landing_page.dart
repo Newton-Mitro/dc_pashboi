@@ -127,7 +127,10 @@ class _LandingPageState extends State<LandingPage> {
                                   color:
                                       currentIndex == index
                                           ? context.theme.colorScheme.primary
-                                          : Colors.grey.shade400,
+                                          : context
+                                              .theme
+                                              .colorScheme
+                                              .outlineVariant,
                                 ),
                               ),
                             ),
@@ -156,11 +159,14 @@ class _LandingPageState extends State<LandingPage> {
                           onTap: () => Navigator.pop(context),
                           child: Container(
                             padding: const EdgeInsets.all(6),
-                            decoration: const BoxDecoration(
-                              color: Colors.black54,
+                            decoration: BoxDecoration(
+                              color: context.theme.colorScheme.scrim,
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.close, color: Colors.white),
+                            child: Icon(
+                              Icons.close,
+                              color: context.theme.colorScheme.onPrimary,
+                            ),
                           ),
                         ),
                       ),

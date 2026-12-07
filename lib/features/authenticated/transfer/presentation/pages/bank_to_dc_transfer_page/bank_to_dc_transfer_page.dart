@@ -279,7 +279,9 @@ class _BankToDcTransferPageState extends State<BankToDcTransferPage> {
                     builder: (context, state) {
                       if (state.isLoading) {
                         return Container(
-                          color: Colors.black.withValues(alpha: 0.4),
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.scrim.withValues(alpha: 0.4),
                           child: const Center(
                             child: CircularProgressIndicator(),
                           ),

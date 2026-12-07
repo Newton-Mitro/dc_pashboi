@@ -63,7 +63,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         Container(
                           width: double.infinity,
                           height: double.infinity,
-                          color: const Color.fromARGB(169, 1, 0, 5),
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.scrim.withValues(alpha: 0.66),
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(
@@ -75,10 +77,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
                             children: [
                               Text(
                                 onboardingItems[index].title,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.white,
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary,
                                 ),
                                 textAlign: TextAlign.center,
                               ),
@@ -86,9 +89,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
                               Text(
                                 onboardingItems[index].description,
                                 textAlign: TextAlign.center,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 14,
-                                  color: Colors.white,
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary,
                                 ),
                               ),
                               const SizedBox(height: 30),

@@ -75,7 +75,8 @@ class _TodaysPunchState extends State<TodaysPunch> {
                           Icon(
                             FontAwesomeIcons.boxOpen,
                             size: 60,
-                            color: Colors.grey,
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                           SizedBox(height: 16),
                           Text(
@@ -100,7 +101,10 @@ class _TodaysPunchState extends State<TodaysPunch> {
                                 borderRadius: BorderRadius.circular(6),
                                 child: Container(
                                   decoration: BoxDecoration(
-                                    border: Border.all(width: 2),
+                                    border: Border.all(
+                                      color: context.theme.colorScheme.outline,
+                                      width: 2,
+                                    ),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: IntrinsicHeight(
@@ -124,11 +128,14 @@ class _TodaysPunchState extends State<TodaysPunch> {
                                                     ),
                                                   ),
                                             ),
-                                            child: const Center(
+                                            child: Center(
                                               child: Icon(
                                                 FontAwesomeIcons.mapLocation,
                                                 size: 30,
-                                                color: Colors.white,
+                                                color:
+                                                    Theme.of(
+                                                      context,
+                                                    ).colorScheme.onPrimary,
                                               ),
                                             ),
                                           ),
@@ -178,9 +185,7 @@ class _TodaysPunchState extends State<TodaysPunch> {
                 }
 
                 if (state is TodayPunchError) {
-                  return Center(
-                    child: Text(state.message),
-                  );
+                  return Center(child: Text(state.message));
                 }
 
                 return const SizedBox(); // fallback UI

@@ -107,7 +107,7 @@ class ContactUsPage extends StatelessWidget {
                     padding: const EdgeInsets.all(10),
                     child: Icon(
                       page['icon'] as IconData,
-                      color: Colors.white, // Or use a theme color if needed
+                      color: context.theme.colorScheme.onPrimary,
                       size: 24,
                     ),
                   ),

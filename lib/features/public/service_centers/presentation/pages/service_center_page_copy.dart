@@ -964,10 +964,10 @@ class _ServiceCenterPageState extends State<ServiceCenterPage> {
                               const SizedBox(height: 4),
                               Text(
                                 center['name'],
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
-                                  color: Color.fromARGB(255, 48, 12, 116),
+                                  color: Theme.of(context).colorScheme.primary,
                                 ),
                                 textAlign: TextAlign.center,
                               ),

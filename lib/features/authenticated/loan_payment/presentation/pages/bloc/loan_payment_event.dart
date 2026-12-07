@@ -30,13 +30,13 @@ class FetchLoanPayment extends LoanPaymentEvent {
 
   @override
   List<Object?> get props => [
-        loanNumber,
-        interestDays,
-        interestRate,
-        loanBalance,
-        loanRefundAmount,
-        moduleCode,
-        issuedDate,
-        lastPaidDate,
-      ];
+    loanNumber,
+    interestDays,
+    interestRate,
+    loanBalance,
+    loanRefundAmount,
+    moduleCode,
+    issuedDate,
+    lastPaidDate,
+  ];
 }

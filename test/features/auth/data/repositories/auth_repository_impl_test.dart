@@ -110,7 +110,11 @@ void main() {
 
     expect(
       result.fold((failure) => failure, (_) => null),
-      isA<CacheFailure>().having((failure) => failure.message, 'message', 'No user'),
+      isA<CacheFailure>().having(
+        (failure) => failure.message,
+        'message',
+        'No user',
+      ),
     );
   });
 
@@ -118,14 +122,11 @@ void main() {
     when(
       () => remote.verifyMobileNumber('+88017000000000', true),
     ).thenAnswer((_) async => 'otp-registration-id');
-    when(() => local.setRegisteredMobile('+88017000000000')).thenAnswer(
-      (_) async {},
-    );
+    when(
+      () => local.setRegisteredMobile('+88017000000000'),
+    ).thenAnswer((_) async {});
 
-    final result = await repository.verifyMobileNumber(
-      '+88017000000000',
-      true,
-    );
+    final result = await repository.verifyMobileNumber('+88017000000000', true);
 
     expect(result, const Right<Failure, String>('otp-registration-id'));
     verify(() => local.setRegisteredMobile('+88017000000000')).called(1);

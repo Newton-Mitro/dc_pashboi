@@ -42,7 +42,9 @@ class LanguageSwitch extends StatelessWidget {
                     margin: const EdgeInsets.all(2),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(4),
-                      border: Border.all(),
+                      border: Border.all(
+                        color: context.theme.colorScheme.outline,
+                      ),
                       color: context.theme.colorScheme.primary,
                     ),
                   ),

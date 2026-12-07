@@ -39,9 +39,9 @@ void main() {
     });
 
     test('restores a stored auth user', () async {
-      when(() => storage.getString('auth_user')).thenAnswer(
-        (_) async => jsonEncode(authUser.toJson()),
-      );
+      when(
+        () => storage.getString('auth_user'),
+      ).thenAnswer((_) async => jsonEncode(authUser.toJson()));
 
       final result = await dataSource.getAuthUser();
 
@@ -85,8 +85,9 @@ void main() {
       final result = await dataSource.getRegisteredMobile();
 
       expect(result, '+88017000000000');
-      verify(() => storage.saveString('reg_mobile', '+88017000000000'))
-          .called(1);
+      verify(
+        () => storage.saveString('reg_mobile', '+88017000000000'),
+      ).called(1);
       verify(() => storage.getString('reg_mobile')).called(1);
     });
 

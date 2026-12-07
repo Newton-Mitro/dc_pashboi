@@ -153,8 +153,8 @@ class _FamilyAndRelativesPageState extends State<FamilyAndRelativesPage> {
                                 decoration: BoxDecoration(
                                   color:
                                       requestStatus == "Approved"
-                                          ? Colors.green
-                                          : Colors.orange,
+                                          ? theme.colorScheme.tertiary
+                                          : theme.colorScheme.secondary,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(

@@ -141,8 +141,8 @@ class _BankToDcDepositsPageState extends State<BankToDcDepositsPage> {
                                 decoration: BoxDecoration(
                                   color:
                                       requestStatus == "Approved"
-                                          ? Colors.green
-                                          : Colors.orange,
+                                          ? context.theme.colorScheme.tertiary
+                                          : context.theme.colorScheme.secondary,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(

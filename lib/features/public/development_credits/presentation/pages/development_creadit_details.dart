@@ -42,10 +42,10 @@ class DevelopmentCreditDetails extends StatelessWidget {
                       alignment: Alignment.center,
                       height: 150,
                       width: double.infinity,
-                      child: const FaIcon(
+                      child: FaIcon(
                         FontAwesomeIcons.handshake,
                         size: 100,
-                        color: Colors.grey,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     )
                     : ClipRRect(

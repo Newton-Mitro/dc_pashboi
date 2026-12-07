@@ -34,7 +34,9 @@ void main() {
   });
 
   test('LoginUseCase serializes, encrypts, and submits credentials', () async {
-    when(() => repository.login(any())).thenAnswer((_) async => Right(authUser));
+    when(
+      () => repository.login(any()),
+    ).thenAnswer((_) async => Right(authUser));
     final useCase = LoginUseCase(authRepository: repository);
 
     final result = await useCase(
@@ -42,17 +44,14 @@ void main() {
     );
 
     expect(result, Right<Failure, AuthUserEntity>(authUser));
-    final encrypted = verify(() => repository.login(captureAny())).captured.single
-        as String;
+    final encrypted =
+        verify(() => repository.login(captureAny())).captured.single as String;
     expect(encrypted, startsWith('00*'));
-    expect(
-      jsonDecode(CryptoHelper.decrypt(encrypted.substring(3))),
-      {
-        'UserName': 'user@example.com',
-        'Password': 'secret',
-        'RequestFrom': 'MMS',
-      },
-    );
+    expect(jsonDecode(CryptoHelper.decrypt(encrypted.substring(3))), {
+      'UserName': 'user@example.com',
+      'Password': 'secret',
+      'RequestFrom': 'MMS',
+    });
   });
 
   test('RegistrationUseCase trims the submitted values', () async {
@@ -79,13 +78,12 @@ void main() {
       () => repository.verifyMobileNumber('+88017000000000', true),
     ).thenAnswer((_) async => const Right('otp-id'));
 
-    final result =
-        await VerifyMobileNumberUseCase(authRepository: repository)(
-          VerifyMobileNumberParams(
-            mobileNumber: ' +88017000000000 ',
-            isRegistered: true,
-          ),
-        );
+    final result = await VerifyMobileNumberUseCase(authRepository: repository)(
+      VerifyMobileNumberParams(
+        mobileNumber: ' +88017000000000 ',
+        isRegistered: true,
+      ),
+    );
 
     expect(result, const Right<Failure, String>('otp-id'));
     verify(
@@ -93,24 +91,27 @@ void main() {
     ).called(1);
   });
 
-  test('VerifyOtpUseCase trims the mobile number and forwards OTP values', () async {
-    when(
-      () => repository.verifyOtp('otp-id', '123456', '+88017000000000'),
-    ).thenAnswer((_) async => const Right('verified'));
+  test(
+    'VerifyOtpUseCase trims the mobile number and forwards OTP values',
+    () async {
+      when(
+        () => repository.verifyOtp('otp-id', '123456', '+88017000000000'),
+      ).thenAnswer((_) async => const Right('verified'));
 
-    final result = await VerifyOtpUseCase(authRepository: repository)(
-      VerifyOtpParams(
-        otpRegId: 'otp-id',
-        otpValue: '123456',
-        mobileNumber: ' +88017000000000 ',
-      ),
-    );
+      final result = await VerifyOtpUseCase(authRepository: repository)(
+        VerifyOtpParams(
+          otpRegId: 'otp-id',
+          otpValue: '123456',
+          mobileNumber: ' +88017000000000 ',
+        ),
+      );
 
-    expect(result, const Right<Failure, String>('verified'));
-    verify(
-      () => repository.verifyOtp('otp-id', '123456', '+88017000000000'),
-    ).called(1);
-  });
+      expect(result, const Right<Failure, String>('verified'));
+      verify(
+        () => repository.verifyOtp('otp-id', '123456', '+88017000000000'),
+      ).called(1);
+    },
+  );
 
   test('ResetPasswordUseCase trims the mobile and password', () async {
     when(
@@ -137,7 +138,9 @@ void main() {
   });
 
   test('GetAuthUserUseCase returns the repository result', () async {
-    when(() => repository.getAuthUser()).thenAnswer((_) async => Right(authUser));
+    when(
+      () => repository.getAuthUser(),
+    ).thenAnswer((_) async => Right(authUser));
 
     final result = await GetAuthUserUseCase(
       authRepository: repository,

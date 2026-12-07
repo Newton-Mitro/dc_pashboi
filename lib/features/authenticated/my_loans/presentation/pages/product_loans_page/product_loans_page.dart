@@ -253,6 +253,8 @@ class _ProductLoansPageState extends State<ProductLoansPage> {
   }
 
   Widget _buildRow(String label, dynamic value) {
+    final colors = Theme.of(context).colorScheme;
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
@@ -272,14 +274,13 @@ class _ProductLoansPageState extends State<ProductLoansPage> {
                     ? Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: (value ? Colors.green : Colors.red).withValues(
-                          alpha: 0.2,
-                        ),
+                        color: (value ? colors.tertiary : colors.error)
+                            .withValues(alpha: 0.2),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         value ? FontAwesomeIcons.check : FontAwesomeIcons.xmark,
-                        color: value ? Colors.green : Colors.red,
+                        color: value ? colors.tertiary : colors.error,
                         size: 20,
                       ),
                     )
@@ -293,17 +294,21 @@ class _ProductLoansPageState extends State<ProductLoansPage> {
   }
 
   Widget _buildFindingItem(String label, bool isPositive) {
+    final colors = Theme.of(context).colorScheme;
+
     return Row(
       children: [
         Container(
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: (isPositive ? Colors.green : Colors.red).withValues(alpha: 0.1),
+            color: (isPositive ? colors.tertiary : colors.error).withValues(
+              alpha: 0.1,
+            ),
             shape: BoxShape.circle,
           ),
           child: Icon(
             isPositive ? FontAwesomeIcons.check : FontAwesomeIcons.xmark,
-            color: isPositive ? Colors.green : Colors.red,
+            color: isPositive ? colors.tertiary : colors.error,
             size: 14,
           ),
         ),

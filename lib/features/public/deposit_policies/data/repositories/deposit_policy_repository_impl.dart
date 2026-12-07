@@ -9,9 +9,7 @@ import 'package:pashboi/features/public/deposit_policies/domain/usecases/fetch_d
 class DepositPolicyRepositoryImpl implements DepositPolicyRepository {
   final DepositPolicyRemoteDataSource depositPolicyRemoteDataSource;
 
-  DepositPolicyRepositoryImpl({
-    required this.depositPolicyRemoteDataSource,
-  });
+  DepositPolicyRepositoryImpl({required this.depositPolicyRemoteDataSource});
 
   @override
   ResultFuture<List<DepositPolicyEntity>> findDepositPoliciesByCategoryId(
@@ -21,9 +19,8 @@ class DepositPolicyRepositoryImpl implements DepositPolicyRepository {
       List<DepositPolicyModel>,
       List<DepositPolicyEntity>
     >(
-      () => depositPolicyRemoteDataSource.fetchDepositPoliciesByCategoryId(
-        props,
-      ),
+      () =>
+          depositPolicyRemoteDataSource.fetchDepositPoliciesByCategoryId(props),
     );
   }
 }

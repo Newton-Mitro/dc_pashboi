@@ -134,14 +134,15 @@ class _LeaveApprovalPageState extends State<LeaveApprovalPage> {
                 if (requestList.isEmpty) {
                   return SizedBox(
                     height: MediaQuery.of(context).size.height * 0.5,
-                    child: const Center(
+                    child: Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
                             FontAwesomeIcons.boxOpen,
                             size: 60,
-                            color: Colors.grey,
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                           SizedBox(height: 16),
                           Text(

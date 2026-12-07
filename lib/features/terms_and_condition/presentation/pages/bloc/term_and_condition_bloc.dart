@@ -9,9 +9,8 @@ class TermAndConditionBloc
     extends Bloc<TermAndConditionEvent, TermAndConditionState> {
   final FetchTermAndConditionUseCase fetchTermAndConditionUseCase;
 
-  TermAndConditionBloc({
-    required this.fetchTermAndConditionUseCase,
-  }) : super(TermAndConditionInitial()) {
+  TermAndConditionBloc({required this.fetchTermAndConditionUseCase})
+    : super(TermAndConditionInitial()) {
     on<FetchTermAndConditionEvent>(_onFetchTermAndConditionEvent);
   }
 

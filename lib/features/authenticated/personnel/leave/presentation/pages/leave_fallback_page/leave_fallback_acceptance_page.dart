@@ -84,7 +84,8 @@ class _LeaveFallbackAcceptancePageState
                           Icon(
                             FontAwesomeIcons.boxOpen,
                             size: 60,
-                            color: Colors.grey,
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                           SizedBox(height: 16),
                           Text(

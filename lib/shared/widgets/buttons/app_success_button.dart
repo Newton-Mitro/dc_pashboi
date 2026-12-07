@@ -47,7 +47,7 @@ class AppSuccessButton extends StatelessWidget {
                       if (states.contains(WidgetState.disabled)) {
                         return theme.disabledColor.withValues(alpha: 0.12);
                       }
-                      return Colors.green;
+                      return theme.colorScheme.tertiary;
                     }),
                     foregroundColor: WidgetStateProperty.resolveWith<Color>((
                       states,
@@ -55,7 +55,7 @@ class AppSuccessButton extends StatelessWidget {
                       if (states.contains(WidgetState.disabled)) {
                         return theme.disabledColor.withValues(alpha: 0.38);
                       }
-                      return Colors.white;
+                      return theme.colorScheme.onTertiary;
                     }),
                     textStyle: WidgetStateProperty.all<TextStyle>(
                       const TextStyle(

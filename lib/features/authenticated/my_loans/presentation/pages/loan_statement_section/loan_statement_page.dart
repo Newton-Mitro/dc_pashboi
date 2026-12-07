@@ -156,8 +156,13 @@ class _LoanStatementPageState extends State<LoanStatementPage> {
               } else {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(_errorText!),
-                    backgroundColor: Colors.red,
+                    content: Text(
+                      _errorText!,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onError,
+                      ),
+                    ),
+                    backgroundColor: Theme.of(context).colorScheme.error,
                   ),
                 );
               }
@@ -233,7 +238,7 @@ class _LoanStatementPageState extends State<LoanStatementPage> {
           xValueMapper:
               (txn, _) => MyDateUtils.getShortMonthName(txn.transactionDate),
           yValueMapper: (txn, _) => txn.creditAmount,
-          color: Colors.green,
+          color: Theme.of(context).colorScheme.tertiary,
           markerSettings: const MarkerSettings(isVisible: true),
         ),
         LineSeries<LoanTransactionEntity, String>(
@@ -242,7 +247,7 @@ class _LoanStatementPageState extends State<LoanStatementPage> {
           xValueMapper:
               (txn, _) => MyDateUtils.getShortMonthName(txn.transactionDate),
           yValueMapper: (txn, _) => txn.debitAmount,
-          color: Colors.red,
+          color: Theme.of(context).colorScheme.error,
           markerSettings: const MarkerSettings(isVisible: true),
         ),
       ],

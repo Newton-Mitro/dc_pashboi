@@ -281,7 +281,8 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                           controller: _countDownController,
                           width: 60,
                           height: 60,
-                          ringColor: Colors.grey.shade300,
+                          ringColor:
+                              Theme.of(context).colorScheme.outlineVariant,
                           fillColor: context.theme.colorScheme.secondary,
                           backgroundColor: Colors.transparent,
                           strokeWidth: 6.0,

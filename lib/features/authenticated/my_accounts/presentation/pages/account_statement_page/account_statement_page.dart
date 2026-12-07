@@ -407,8 +407,13 @@ class _AccountStatementPageState extends State<AccountStatementPage> {
               } else {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(_errorText!),
-                    backgroundColor: Colors.red,
+                    content: Text(
+                      _errorText!,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onError,
+                      ),
+                    ),
+                    backgroundColor: Theme.of(context).colorScheme.error,
                   ),
                 );
               }
@@ -487,7 +492,7 @@ class _AccountStatementPageState extends State<AccountStatementPage> {
           dataSource: transactions,
           xValueMapper: (txn, _) => MyDateUtils.getShortMonthName(txn.date),
           yValueMapper: (txn, _) => txn.credit,
-          color: Colors.green,
+          color: Theme.of(context).colorScheme.tertiary,
           markerSettings: const MarkerSettings(isVisible: true),
         ),
         LineSeries<AccountTransactionEntity, String>(
@@ -495,7 +500,7 @@ class _AccountStatementPageState extends State<AccountStatementPage> {
           dataSource: transactions,
           xValueMapper: (txn, _) => MyDateUtils.getShortMonthName(txn.date),
           yValueMapper: (txn, _) => txn.debit,
-          color: Colors.red,
+          color: Theme.of(context).colorScheme.error,
           markerSettings: const MarkerSettings(isVisible: true),
         ),
       ],
