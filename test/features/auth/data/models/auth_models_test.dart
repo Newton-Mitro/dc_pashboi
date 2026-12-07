@@ -12,7 +12,7 @@ void main() {
     test('parses API keys and serializes the permission', () {
       final model = RolePermissionModel.fromJson({
         'MenuId': 12,
-        'parentMenuId': 3,
+        'ParentMenuId': 3,
         'MenuName': 'Accounts',
         'ControllerName': 'Accounts',
         'Sort': 2,

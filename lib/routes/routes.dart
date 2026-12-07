@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_locales/flutter_locales.dart';
 import 'package:pashboi/core/injection.dart';
 import 'package:pashboi/core/locale/services/app_localization_service.dart';
 import 'package:pashboi/features/auth/domain/usecases/get_auth_user_usecase.dart';
@@ -14,6 +15,7 @@ import 'package:pashboi/features/authenticated/agm_counter/presentation/pages/ag
 import 'package:pashboi/features/authenticated/agm_counter/presentation/pages/bloc/agm_counter_bloc.dart';
 import 'package:pashboi/features/authenticated/authenticated_shared/views/authenticated_home.dart';
 import 'package:pashboi/features/authenticated/beneficiaries/presentation/pages/add_beneficiary_bloc/add_beneficiary_bloc.dart';
+import 'package:pashboi/features/authenticated/beneficiaries/presentation/pages/beneficiaries_bloc/beneficiaries_bloc.dart';
 import 'package:pashboi/features/authenticated/beneficiaries/presentation/pages/beneficiaries_page.dart';
 import 'package:pashboi/features/authenticated/beneficiaries/presentation/pages/add_beneficiary_page.dart';
 import 'package:pashboi/features/authenticated/cards/presentation/pages/card_page.dart';
@@ -33,8 +35,10 @@ import 'package:pashboi/features/authenticated/deposit/presentation/pages/schedu
 import 'package:pashboi/features/authenticated/deposit/presentation/pages/scheduled_deposits_page/scheduled_deposits_page.dart';
 import 'package:pashboi/features/authenticated/family_and_friends/presentation/pages/add_family_and_relative_page.dart';
 import 'package:pashboi/features/authenticated/family_and_friends/presentation/pages/bloc/add_family_and_relative_bloc/add_family_and_relative_bloc.dart';
+import 'package:pashboi/features/authenticated/family_and_friends/presentation/pages/bloc/family_and_relatives_bloc/family_and_relatives_bloc.dart';
 import 'package:pashboi/features/authenticated/family_and_friends/presentation/pages/bloc/relationship_bloc/relationship_bloc.dart';
 import 'package:pashboi/features/authenticated/family_and_friends/presentation/pages/family_and_relatives_page.dart';
+import 'package:pashboi/features/authenticated/collection_ledgers/presentation/bloc/collection_ledger_bloc.dart';
 import 'package:pashboi/features/authenticated/loan_payment/presentation/pages/bloc/loan_payment_bloc.dart';
 import 'package:pashboi/features/authenticated/my_accounts/domain/entities/deposit_account_entity.dart';
 import 'package:pashboi/features/authenticated/my_accounts/presentation/pages/account_details_page/account_details_page.dart';
@@ -142,11 +146,14 @@ import 'package:pashboi/features/public/loan_policies/domain/entites/loan_policy
 import 'package:pashboi/features/public/loan_policies/presentation/pages/loan_policy_details_page.dart';
 import 'package:pashboi/features/public/notice/domain/enities/notice_entity.dart';
 import 'package:pashboi/features/public/notice/presentation/pages/notice_details_page.dart';
+import 'package:pashboi/features/public/notice/presentation/pages/notice_page.dart';
 import 'package:pashboi/features/public/project/domain/entites/project_entity.dart';
+import 'package:pashboi/features/public/project/presentation/pages/project.dart';
 import 'package:pashboi/features/public/project/presentation/pages/project_details_page.dart';
 import 'package:pashboi/features/public/public_home/views/public_home.dart';
 import 'package:pashboi/features/public/service/domain/enities/service_policy_entity.dart';
 import 'package:pashboi/features/public/service/presentation/service_policy_details_page.dart';
+import 'package:pashboi/features/public/service_centers/presentation/pages/service_center_page.dart';
 import 'package:pashboi/features/terms_and_condition/presentation/pages/bloc/term_and_condition_bloc.dart';
 import 'package:pashboi/routes/auth_routes_name.dart';
 import 'package:pashboi/routes/public_routes_name.dart';
@@ -206,6 +213,38 @@ class AppRoutes {
           );
         }
 
+      case PublicRoutesName.noticesPage:
+        return MaterialPageRoute(
+          builder:
+              (context) => Scaffold(
+                appBar: AppBar(
+                  title: Text(
+                    Locales.string(context, 'public_bottom_nav_menu_notices'),
+                  ),
+                ),
+                body: NoticesPage(),
+              ),
+        );
+
+      case PublicRoutesName.projectsPage:
+        return _materialRoute(ProjectPage());
+
+      case PublicRoutesName.serviceCentersPage:
+        return MaterialPageRoute(
+          builder:
+              (context) => Scaffold(
+                appBar: AppBar(
+                  title: Text(
+                    Locales.string(
+                      context,
+                      'public_bottom_nav_menu_service_centers',
+                    ),
+                  ),
+                ),
+                body: ServiceCenterPage(),
+              ),
+        );
+
       case PublicRoutesName.savingPolicyDetailsPage:
         if (args is Map<String, DepositPolicyEntity?>) {
           return _materialRoute(
@@ -262,7 +301,12 @@ class AppRoutes {
         return _materialRoute(CardPage());
 
       case AuthRoutesName.familyAndRelativesPage:
-        return _materialRoute(FamilyAndRelativesPage());
+        return _materialRoute(
+          BlocProvider(
+            create: (_) => sl<FamilyAndRelativesBloc>(),
+            child: FamilyAndRelativesPage(),
+          ),
+        );
 
       case AuthRoutesName.addFamilyMemberPage:
         return _materialRoute(
@@ -270,6 +314,7 @@ class AppRoutes {
             providers: [
               BlocProvider(create: (context) => sl<AddFamilyAndRelativeBloc>()),
               BlocProvider(create: (context) => sl<RelationshipBloc>()),
+              BlocProvider(create: (context) => sl<CollectionLedgerBloc>()),
             ],
             child: AddFamilyAndRelativesPage(),
           ),
@@ -279,13 +324,19 @@ class AppRoutes {
         return _materialRoute(GivenSuretiesPage());
 
       case AuthRoutesName.beneficiariesPage:
-        return _materialRoute(BeneficiariesPage());
+        return _materialRoute(
+          BlocProvider(
+            create: (_) => sl<BeneficiariesBloc>(),
+            child: BeneficiariesPage(),
+          ),
+        );
 
       case AuthRoutesName.addBeneficiaryPage:
         return _materialRoute(
           MultiBlocProvider(
             providers: [
               BlocProvider(create: (context) => sl<AddBeneficiaryBloc>()),
+              BlocProvider(create: (context) => sl<CollectionLedgerBloc>()),
             ],
             child: AddBeneficiaryPage(),
           ),
@@ -341,7 +392,9 @@ class AppRoutes {
           return _materialRoute(
             BlocProvider(
               create: (_) => sl<MyAccountBloc>(),
-              child: AccountDetailsPage(accountNumber: args['accountNumber'] ?? ''),
+              child: AccountDetailsPage(
+                accountNumber: args['accountNumber'] ?? '',
+              ),
             ),
           );
         }

@@ -7,19 +7,11 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:pashboi/core/extensions/app_context.dart';
 import 'package:pashboi/core/injection.dart';
 import 'package:pashboi/features/auth/presentation/bloc/auth_bloc/auth_bloc.dart';
+import 'package:pashboi/features/authenticated/authenticated_shared/utils/authenticated_menu_utils.dart';
 import 'package:pashboi/features/authenticated/authenticated_shared/bloc/authenticated_home_bloc.dart';
-import 'package:pashboi/features/authenticated/authenticated_shared/views/menus/accounts_menus_view.dart';
-import 'package:pashboi/features/authenticated/authenticated_shared/views/menus/beneficiary_menus_view.dart';
-import 'package:pashboi/features/authenticated/authenticated_shared/views/menus/dependents_menus_view.dart';
-import 'package:pashboi/features/authenticated/authenticated_shared/views/menus/deposit_menus_view.dart';
-import 'package:pashboi/features/authenticated/authenticated_shared/views/menus/family_menus_view.dart';
-import 'package:pashboi/features/authenticated/authenticated_shared/views/menus/info_menus_view.dart';
-import 'package:pashboi/features/authenticated/authenticated_shared/views/menus/loans_menus_view.dart';
-import 'package:pashboi/features/authenticated/authenticated_shared/views/menus/personnel_menus_view.dart';
-import 'package:pashboi/features/authenticated/authenticated_shared/views/menus/surety_menus_view.dart';
-import 'package:pashboi/features/authenticated/authenticated_shared/views/menus/transfer_menus_view.dart';
-import 'package:pashboi/features/authenticated/authenticated_shared/views/menus/withdraw_menus_view.dart';
 import 'package:pashboi/features/authenticated/authenticated_shared/widgets/authenticated_bottom_sheet.dart';
+import 'package:pashboi/features/authenticated/authenticated_shared/widgets/authenticated_menu_icon.dart';
+import 'package:pashboi/features/authenticated/authenticated_shared/widgets/authenticated_permission_menu_list.dart';
 import 'package:pashboi/features/authenticated/authenticated_shared/widgets/base64_image_widget.dart';
 import 'package:pashboi/features/authenticated/cards/presentation/pages/bloc/debit_card_bloc.dart';
 import 'package:pashboi/routes/auth_routes_name.dart';
@@ -50,82 +42,6 @@ class _AuthenticatedHomeState extends State<AuthenticatedHome> {
 
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, dynamic>> menuItems = [
-      {
-        "icon": FontAwesomeIcons.circleUser,
-        "activeIcon": FontAwesomeIcons.userCheck,
-        "label": Locales.string(context, 'auth_bottom_nav_menu_info'),
-        "index": 0,
-      },
-      {
-        "icon": FontAwesomeIcons.buildingColumns,
-        "activeIcon": FontAwesomeIcons.buildingColumns,
-        "label": Locales.string(context, 'auth_bottom_nav_menu_accounts'),
-        "index": 1,
-      },
-      {
-        "icon": FontAwesomeIcons.fileInvoiceDollar,
-        "activeIcon": FontAwesomeIcons.fileCircleExclamation,
-        "label": Locales.string(context, 'auth_bottom_nav_menu_loan'),
-        "index": 2,
-      },
-      {
-        "icon": FontAwesomeIcons.piggyBank,
-        "activeIcon": FontAwesomeIcons.piggyBank,
-        "label": Locales.string(context, 'auth_bottom_nav_menu_deposit'),
-        "index": 3,
-      },
-      {
-        "icon": FontAwesomeIcons.rightLeft,
-        "activeIcon": FontAwesomeIcons.arrowsLeftRightToLine,
-        "label": Locales.string(context, 'auth_bottom_nav_menu_transfer'),
-        "index": 4,
-      },
-      {
-        "icon": FontAwesomeIcons.moneyBill,
-        "activeIcon": FontAwesomeIcons.moneyCheckDollar,
-        "label": Locales.string(context, 'auth_bottom_nav_menu_withdraw'),
-        "index": 5,
-      },
-
-      {
-        "icon": FontAwesomeIcons.peopleRoof,
-        "activeIcon": FontAwesomeIcons.houseChimneyUser,
-        "label": Locales.string(context, 'auth_bottom_nav_menu_family'),
-        "index": 6,
-      },
-      {
-        "icon": FontAwesomeIcons.userGroup,
-        "activeIcon": FontAwesomeIcons.userGroup,
-        "label": Locales.string(context, 'auth_bottom_nav_menu_beneficiary'),
-        "index": 7,
-      },
-      {
-        "icon": FontAwesomeIcons.userShield,
-        "activeIcon": FontAwesomeIcons.shieldHalved,
-        "label": Locales.string(context, 'auth_bottom_nav_menu_surety'),
-        "index": 8,
-      },
-      {
-        "icon": FontAwesomeIcons.children,
-        "activeIcon": FontAwesomeIcons.shieldHalved,
-        "label": Locales.string(context, 'auth_bottom_nav_menu_dependent'),
-        "index": 9,
-      },
-      {
-        "icon": FontAwesomeIcons.helmetSafety,
-        "activeIcon": FontAwesomeIcons.shieldHalved,
-        "label": Locales.string(context, 'auth_bottom_nav_menu_personnel'),
-        "index": 10,
-      },
-      // {
-      //   "icon": FontAwesomeIcons.wallet,
-      //   "activeIcon": FontAwesomeIcons.sackDollar,
-      //   "label": Locales.string(context, 'auth_bottom_nav_menu_payment'),
-      //   "index": 11,
-      // },
-    ];
-
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => sl<AuthenticatedHomeBloc>()),
@@ -141,16 +57,6 @@ class _AuthenticatedHomeState extends State<AuthenticatedHome> {
         },
         child: BlocBuilder<AuthenticatedHomeBloc, AuthenticatedHomeState>(
           builder: (context, authHomeState) {
-            final int selectedPage =
-                authHomeState is PageChangedState
-                    ? authHomeState.selectedPage
-                    : (authHomeState is AuthenticatedHomeInitial
-                        ? authHomeState.selectedPage
-                        : 0);
-
-            final isForward = selectedPage >= _previousPage;
-            _previousPage = selectedPage;
-
             return PopScope(
               canPop: false,
               onPopInvokedWithResult: (bool didPop, Object? result) async {
@@ -188,26 +94,47 @@ class _AuthenticatedHomeState extends State<AuthenticatedHome> {
                   }
 
                   final user = authState.authUser.user;
-
-                  /// Build menu views only after user is available
-                  final List<Widget> menuViews = [
-                    InfoMenusView(authUser: user),
-                    AccountsMenusView(authUser: user),
-                    LoansMenusView(authUser: user),
-                    DepositMenusView(authUser: user),
-                    TransferMenusView(authUser: user),
-                    WithdrawMenusView(authUser: user),
-                    // PaymentMenusView(authUser: user),
-                    FamilyMenusView(authUser: user),
-                    BeneficiaryMenusView(authUser: user),
-                    SuretyMenusView(authUser: user),
-                    DependentsMenusView(authUser: user),
-                    PersonnelMenusView(authUser: user),
-                  ];
+                  final sections = buildAuthenticatedMenuSections(user);
+                  final List<Map<String, dynamic>> menuItems = List.generate(
+                    sections.length,
+                    (index) {
+                      final menu = sections[index].parent;
+                      return {
+                        'iconData': menuIconFallback,
+                        'mfsIcon': menu.mfsIcon,
+                        'label': menuPermissionLabel(menu),
+                        'index': index,
+                      };
+                    },
+                  );
+                  final menuViews =
+                      sections
+                          .map(
+                            (section) => AuthenticatedPermissionMenuList(
+                              authUser: user.copyWith(
+                                rolePermissions: section.menus,
+                              ),
+                            ),
+                          )
+                          .toList();
+                  final requestedPage =
+                      authHomeState is PageChangedState
+                          ? authHomeState.selectedPage
+                          : (authHomeState is AuthenticatedHomeInitial
+                              ? authHomeState.selectedPage
+                              : 0);
+                  final selectedPage =
+                      requestedPage < menuItems.length ? requestedPage : 0;
+                  final isForward = selectedPage >= _previousPage;
+                  _previousPage = selectedPage;
 
                   return Scaffold(
                     appBar: AppBar(
-                      title: Text(menuItems[selectedPage]['label']),
+                      title: Text(
+                        menuItems.isEmpty
+                            ? ''
+                            : menuItems[selectedPage]['label'],
+                      ),
                       automaticallyImplyLeading: false,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.only(
@@ -323,13 +250,17 @@ class _AuthenticatedHomeState extends State<AuthenticatedHome> {
                                         ],
                                       ),
                                     ),
-                                    const PopupMenuItem(
+                                    PopupMenuItem(
                                       enabled: false,
                                       padding: EdgeInsets.symmetric(
                                         horizontal: 16,
                                       ),
                                       child: Divider(
-                                        color: Colors.grey,
+                                        color:
+                                            context
+                                                .theme
+                                                .colorScheme
+                                                .outlineVariant,
                                         thickness: 1.2,
                                         height: 8,
                                       ),
@@ -424,61 +355,134 @@ class _AuthenticatedHomeState extends State<AuthenticatedHome> {
                       padding: EdgeInsets.only(
                         bottom: MediaQuery.of(context).viewPadding.bottom,
                       ),
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 300),
-                        transitionBuilder: (child, animation) {
-                          final offsetTween = Tween<Offset>(
-                            begin:
-                                isForward
-                                    ? const Offset(1, 0)
-                                    : const Offset(-1, 0),
-                            end: Offset.zero,
-                          );
-                          return SlideTransition(
-                            position: offsetTween.animate(animation),
-                            child: child,
-                          );
-                        },
-                        child: KeyedSubtree(
-                          key: ValueKey<int>(selectedPage),
-                          child: PageContainer(child: menuViews[selectedPage]),
-                        ),
-                      ),
+                      child:
+                          menuViews.isEmpty
+                              ? const SizedBox.shrink()
+                              : AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 300),
+                                transitionBuilder: (child, animation) {
+                                  final offsetTween = Tween<Offset>(
+                                    begin:
+                                        isForward
+                                            ? const Offset(1, 0)
+                                            : const Offset(-1, 0),
+                                    end: Offset.zero,
+                                  );
+                                  return SlideTransition(
+                                    position: offsetTween.animate(animation),
+                                    child: child,
+                                  );
+                                },
+                                child: KeyedSubtree(
+                                  key: ValueKey<int>(selectedPage),
+                                  child: PageContainer(
+                                    child: menuViews[selectedPage],
+                                  ),
+                                ),
+                              ),
                     ),
-                    bottomNavigationBar: SafeArea(
-                      top: false,
-                      bottom: true,
-                      child: RNavNSheet(
-                        onTap: (index) {
-                          context.read<AuthenticatedHomeBloc>().add(
-                            ChangePageEvent(index),
-                          );
-                        },
-                        initialSelectedIndex: 0,
-                        backgroundColor: context.theme.colorScheme.primary,
-                        borderColors: [
-                          context.theme.colorScheme.primary,
-                          context.theme.colorScheme.secondary,
-                          context.theme.colorScheme.primary,
-                        ],
-                        sheetOpenIcon: FontAwesomeIcons.listUl,
-                        sheetCloseIcon: FontAwesomeIcons.cross,
-                        sheetOpenIconColor: context.theme.colorScheme.primary,
-                        sheetOpenIconBoxColor:
-                            context.theme.colorScheme.onPrimary,
-                        unselectedItemColor: context.theme.colorScheme.onPrimary
-                            .withAlpha(120),
-                        selectedItemColor: context.theme.colorScheme.onPrimary,
-                        sheet: AuthenticatedBottomSheet(menuItems: menuItems),
-                        items: List.generate(
-                          4,
-                          (i) => RNavItem(
-                            icon: menuItems[i]['icon'],
-                            label: menuItems[i]['label'],
-                          ),
-                        ),
-                      ),
-                    ),
+                    bottomNavigationBar:
+                        menuItems.isEmpty
+                            ? null
+                            : SafeArea(
+                              top: false,
+                              bottom: true,
+                              child:
+                                  menuItems.length == 1
+                                      ? Container(
+                                        height: 56,
+                                        color:
+                                            context.theme.colorScheme.primary,
+                                        child: InkWell(
+                                          onTap: () {
+                                            context
+                                                .read<AuthenticatedHomeBloc>()
+                                                .add(const ChangePageEvent(0));
+                                          },
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              AuthenticatedMenuIcon(
+                                                base64Icon:
+                                                    menuItems.single['mfsIcon']
+                                                        as String?,
+                                                fallbackIcon:
+                                                    menuItems.single['iconData']
+                                                        as IconData,
+                                                color:
+                                                    context
+                                                        .theme
+                                                        .colorScheme
+                                                        .onPrimary,
+                                                size: 24,
+                                              ),
+                                              const SizedBox(width: 8),
+                                              Text(
+                                                menuItems.single['label']
+                                                    as String,
+                                                style: context
+                                                    .theme
+                                                    .textTheme
+                                                    .labelMedium
+                                                    ?.copyWith(
+                                                      color:
+                                                          context
+                                                              .theme
+                                                              .colorScheme
+                                                              .onPrimary,
+                                                    ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      )
+                                      : RNavNSheet(
+                                        onTap: (index) {
+                                          if (index < menuItems.length) {
+                                            context
+                                                .read<AuthenticatedHomeBloc>()
+                                                .add(ChangePageEvent(index));
+                                          }
+                                        },
+                                        initialSelectedIndex: 0,
+                                        backgroundColor:
+                                            context.theme.colorScheme.primary,
+                                        borderColors: [
+                                          context.theme.colorScheme.primary,
+                                          context.theme.colorScheme.secondary,
+                                          context.theme.colorScheme.primary,
+                                        ],
+                                        sheetOpenIcon: FontAwesomeIcons.listUl,
+                                        sheetCloseIcon: FontAwesomeIcons.cross,
+                                        sheetOpenIconColor:
+                                            context.theme.colorScheme.primary,
+                                        sheetOpenIconBoxColor:
+                                            context.theme.colorScheme.onPrimary,
+                                        unselectedItemColor: context
+                                            .theme
+                                            .colorScheme
+                                            .onPrimary
+                                            .withAlpha(120),
+                                        selectedItemColor:
+                                            context.theme.colorScheme.onPrimary,
+                                        sheet: AuthenticatedBottomSheet(
+                                          menuItems: menuItems,
+                                        ),
+                                        items:
+                                            menuItems
+                                                .take(4)
+                                                .map(
+                                                  (item) => RNavItem(
+                                                    icon:
+                                                        item['iconData']
+                                                            as IconData,
+                                                    label: item['label'],
+                                                  ),
+                                                )
+                                                .toList(),
+                                      ),
+                            ),
                   );
                 },
               ),

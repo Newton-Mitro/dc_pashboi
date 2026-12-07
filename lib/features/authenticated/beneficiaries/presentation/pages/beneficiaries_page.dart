@@ -5,6 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:pashboi/core/extensions/app_context.dart';
 import 'package:pashboi/core/extensions/string_casing_extension.dart';
 import 'package:pashboi/features/authenticated/beneficiaries/presentation/pages/beneficiaries_bloc/beneficiaries_bloc.dart';
+import 'package:pashboi/routes/auth_routes_name.dart';
 import 'package:pashboi/shared/widgets/page_container.dart';
 import 'package:pashboi/shared/widgets/app_icon_card.dart';
 
@@ -22,6 +23,12 @@ class _BeneficiariesPageState extends State<BeneficiariesPage> {
     context.read<BeneficiariesBloc>().add(FetchBeneficiaries());
   }
 
+  Future<void> _addBeneficiary() async {
+    await Navigator.pushNamed(context, AuthRoutesName.addBeneficiaryPage);
+    if (!mounted) return;
+    context.read<BeneficiariesBloc>().add(FetchBeneficiaries());
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
@@ -29,6 +36,13 @@ class _BeneficiariesPageState extends State<BeneficiariesPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(Locales.string(context, 'beneficiaries_page_title')),
+        actions: [
+          IconButton(
+            tooltip: Locales.string(context, 'add_beneficiary_page_title'),
+            onPressed: _addBeneficiary,
+            icon: const Icon(Icons.add),
+          ),
+        ],
       ),
       body: Padding(
         padding: EdgeInsets.only(
@@ -57,7 +71,9 @@ class _BeneficiariesPageState extends State<BeneficiariesPage> {
                           Icon(
                             FontAwesomeIcons.boxOpen,
                             size: 60,
-                            color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                            color: theme.colorScheme.onSurface.withValues(
+                              alpha: 0.4,
+                            ),
                           ),
                           const SizedBox(height: 12),
                           Text(

@@ -17,7 +17,7 @@ class RolePermissionModel extends RolePermissionEntity {
   factory RolePermissionModel.fromJson(Map<String, dynamic> json) {
     return RolePermissionModel(
       menuId: json['MenuId'] ?? 0,
-      parentMenuId: json['parentMenuId'] ?? 0,
+      parentMenuId: json['ParentMenuId'] ?? json['parentMenuId'] ?? 0,
       menuName: json['MenuName'] ?? '',
       controllerName: json['ControllerName'] ?? '',
       sort: json['Sort'] ?? 0,

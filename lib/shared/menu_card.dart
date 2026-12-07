@@ -6,14 +6,14 @@ class MenuCard extends StatelessWidget {
     super.key,
     required this.icon,
     required this.menuName,
-    required this.menuDescription,
+    this.menuDescription,
     this.onTap,
     this.isEnabled = true, // new property
   });
 
   final Widget icon;
   final String menuName;
-  final String menuDescription;
+  final String? menuDescription;
   final VoidCallback? onTap;
   final bool isEnabled; // true by default
 
@@ -32,7 +32,7 @@ class MenuCard extends StatelessWidget {
     return Card(
       elevation: 3,
       borderOnForeground: true,
-      shadowColor: const Color.fromARGB(169, 0, 0, 0),
+      shadowColor: theme.colorScheme.shadow,
       color: theme.colorScheme.surface,
       child: InkWell(
         onTap: isEnabled ? onTap : null, // disable tap if not enabled
@@ -70,15 +70,17 @@ class MenuCard extends StatelessWidget {
                             color: textColor,
                           ),
                         ),
-                        Text(
-                          menuDescription,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontFamily: 'Lexend',
-                            fontWeight: FontWeight.normal,
-                            color: textColor,
+                        if (menuDescription != null &&
+                            menuDescription!.isNotEmpty)
+                          Text(
+                            menuDescription!,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontFamily: 'Lexend',
+                              fontWeight: FontWeight.normal,
+                              color: textColor,
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),

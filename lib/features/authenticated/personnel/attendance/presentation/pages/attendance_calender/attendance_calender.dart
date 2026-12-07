@@ -142,7 +142,7 @@ class _AttendanceCalendarState extends State<AttendanceCalendar> {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: colors.outlineVariant),
+        side: BorderSide(color: colors.outline),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -383,7 +383,7 @@ class _AttendanceCalendarState extends State<AttendanceCalendar> {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(24),
                               side: BorderSide(
-                                color: theme.colorScheme.outlineVariant,
+                                color: theme.colorScheme.outline,
                               ),
                             ),
                             child: Padding(
@@ -549,8 +549,7 @@ class _AttendanceCalendarState extends State<AttendanceCalendar> {
                                         color: theme.colorScheme.surface,
                                         borderRadius: BorderRadius.circular(20),
                                         border: Border.all(
-                                          color:
-                                              theme.colorScheme.outlineVariant,
+                                          color: theme.colorScheme.outline,
                                         ),
                                       ),
                                       child: Column(

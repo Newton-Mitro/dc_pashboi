@@ -5,6 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:pashboi/core/extensions/app_context.dart';
 import 'package:pashboi/core/extensions/string_casing_extension.dart';
 import 'package:pashboi/features/authenticated/family_and_friends/presentation/pages/bloc/family_and_relatives_bloc/family_and_relatives_bloc.dart';
+import 'package:pashboi/routes/auth_routes_name.dart';
 import 'package:pashboi/shared/widgets/page_container.dart';
 import 'package:pashboi/shared/widgets/app_icon_card.dart';
 
@@ -22,6 +23,12 @@ class _FamilyAndRelativesPageState extends State<FamilyAndRelativesPage> {
     context.read<FamilyAndRelativesBloc>().add(FetchFamilyAndRelatives());
   }
 
+  Future<void> _addFamilyMember() async {
+    await Navigator.pushNamed(context, AuthRoutesName.addFamilyMemberPage);
+    if (!mounted) return;
+    context.read<FamilyAndRelativesBloc>().add(FetchFamilyAndRelatives());
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
@@ -29,6 +36,16 @@ class _FamilyAndRelativesPageState extends State<FamilyAndRelativesPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(Locales.string(context, "family_and_relatives")),
+        actions: [
+          IconButton(
+            tooltip: Locales.string(
+              context,
+              'add_family_and_relative_page_title',
+            ),
+            onPressed: _addFamilyMember,
+            icon: const Icon(Icons.add),
+          ),
+        ],
       ),
       body: Padding(
         padding: EdgeInsets.only(
@@ -66,7 +83,9 @@ class _FamilyAndRelativesPageState extends State<FamilyAndRelativesPage> {
                           Icon(
                             FontAwesomeIcons.boxOpen,
                             size: 60,
-                            color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                            color: theme.colorScheme.onSurface.withValues(
+                              alpha: 0.4,
+                            ),
                           ),
                           const SizedBox(height: 12),
                           Text(

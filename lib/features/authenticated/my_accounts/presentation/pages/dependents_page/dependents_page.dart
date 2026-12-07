@@ -21,6 +21,21 @@ class DependentsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(Locales.string(context, 'dependents_page_title')),
+        actions: [
+          IconButton(
+            tooltip: Locales.string(
+              context,
+              'add_operating_account_page_title',
+            ),
+            onPressed: () {
+              Navigator.pushNamed(
+                context,
+                AuthRoutesName.addOperatingAccountPage,
+              );
+            },
+            icon: const Icon(Icons.add),
+          ),
+        ],
       ),
       body: Padding(
         padding: EdgeInsets.only(
@@ -47,7 +62,9 @@ class DependentsPage extends StatelessWidget {
                           Icon(
                             FontAwesomeIcons.boxOpen,
                             size: 60,
-                            color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                            color: theme.colorScheme.onSurface.withValues(
+                              alpha: 0.4,
+                            ),
                           ),
                           const SizedBox(height: 12),
                           Text(
